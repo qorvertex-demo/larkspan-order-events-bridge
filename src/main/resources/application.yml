@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: order-events-bridge
+  artemis:
+    # WildFly's broker, reached over its http-remoting port.
+    broker-url: ${ARTEMIS_URL:tcp://erp-order-service:8080?httpUpgradeEnabled=true}
+    user: ${ARTEMIS_USER:bridge}
+    password: ${ARTEMIS_PASSWORD}
+  jms:
+    pub-sub-domain: true
+  datasource:
+    url: ${COMMERCE_DB_URL:jdbc:postgresql://commerce-db:5432/larkspan}
+    username: ${COMMERCE_DB_USER:bridge}
+    password: ${COMMERCE_DB_PASSWORD}
+  flyway:
+    schemas: bridge
+  kafka:
+    bootstrap-servers: ${KAFKA_BROKERS:kafka:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
